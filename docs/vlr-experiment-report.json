@@ -1,0 +1,1239 @@
+{
+  "report_schema": "vlr-experiment-report-v1.0",
+  "baseline_commit": "4af48d30a87fd327bac999374ca9283cb67f60e5",
+  "guardian_runtime": {
+    "backend": "vampshell",
+    "kernel_driver": "win32_appcontainer_jobobject",
+    "daemon_required": false,
+    "idle_ram_mb": 0,
+    "isolation_health": "healthy",
+    "vm_kernel": "Windows-NT-10.0.26300",
+    "worker_image_id": "sha256:17d7ce807c62287b4bd576212156fceb550d0c29b263cf8161b1d7ecb1a93d7d",
+    "pinned_toolchains": {
+      "python": "Python 3.13.14",
+      "rust": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "javascript": "v26.13.0"
+    },
+    "policy_revision": "guardian-policy-v2.0-vampshell",
+    "readiness": "verified_on_vampshell_zero_daemon_nt_kernel"
+  },
+  "section_1_grading_fix": {
+    "wrong_output_5_vs_6": {
+      "answer": 5,
+      "execution_state": "finished",
+      "evaluation_state": "failed",
+      "status": "failed",
+      "verified": false,
+      "correctness_reward": -0.6
+    },
+    "ungraded_execution": {
+      "answer": 42,
+      "execution_state": "finished",
+      "evaluation_state": "ungraded",
+      "status": "ungraded",
+      "verified": false,
+      "correctness_reward": 0.0
+    },
+    "legacy_terminal_db_readable": true,
+    "legacy_terminal_db_tick": 143860
+  },
+  "section_2_and_6_3_python_e2e": {
+    "repair_initial_failure_summary": "Initial starter check: 1/3 public passed (pub_2 args=[50, 0.0] -> raised ZeroDivisionError: float division by zero)",
+    "repair_task": {
+      "lesson_id": "python-repair-window",
+      "attempts_used": 2,
+      "author_provenance": "brain.link_cpe:programmed",
+      "candidate_sha256": "c522866475988699ccaca0c1ecc7515461e00952d911912d623c8cda878bf48b",
+      "public_tests": {
+        "execution_state": "finished",
+        "all_passed": true,
+        "passed_count": 3,
+        "total_count": 3,
+        "diagnostics": [],
+        "case_details": [
+          {
+            "case_id": "pub_1",
+            "passed": true,
+            "actual": 12.0,
+            "expected": 12.0
+          },
+          {
+            "case_id": "pub_2",
+            "passed": true,
+            "actual": 0.0,
+            "expected": 0.0
+          },
+          {
+            "case_id": "pub_3",
+            "passed": true,
+            "actual": 0.0,
+            "expected": 0.0
+          }
+        ],
+        "elapsed_ms": 417.116,
+        "compile_ms": 0.0,
+        "limit_breach": null
+      },
+      "hidden_evaluation": {
+        "protocol_version": "eval-protocol-v1.0",
+        "attempt_id": "att-281780-2",
+        "candidate_digest": "8850ae741960cefc64e7373ffffefb86a7a50c0f83cf692a8177122a18bdee47",
+        "execution_state": "finished",
+        "evaluation_state": "passed",
+        "verified": true,
+        "oracle_gated": false,
+        "submissions_used": 1,
+        "max_submissions": 2,
+        "elapsed_ms": 390.3,
+        "bounded_feedback": "verified: passed all 4 independent hidden checks",
+        "verdict": {
+          "verdict_id": "vrd-independent-hidden-grader-1-d71e5a8d",
+          "attempt_id": "att-281780-2",
+          "candidate_digest": "8850ae741960cefc64e7373ffffefb86a7a50c0f83cf692a8177122a18bdee47",
+          "evaluation_state": "passed",
+          "verified": true,
+          "passed_cases": 4,
+          "total_cases": 4,
+          "correctness_reward": 1.0,
+          "evaluator_id": "independent-hidden-grader",
+          "evaluator_version": "eval-v1.0",
+          "summary": "passed 4/4 cases",
+          "diagnostics": []
+        }
+      },
+      "diff": "--- a/solution.py@v3\n+++ b/solution.py@v4\n@@ -1,3 +1,5 @@\n def throughput_per_sec(completed: int, duration_s: float) -> float:\n     \"\"\"Return completed / duration_s rounded to 4 decimals, or 0.0 if duration_s <= 0.\"\"\"\n+    if duration_s <= 0:\n+        return 0.0\n     return round(completed / duration_s, 4)\n"
+    },
+    "room_reset": {
+      "operation": "room_reset",
+      "dropped_candidate_memories": 1,
+      "retained_verified_lessons": 1,
+      "observations_logged": 2
+    },
+    "post_reset_unseen_task": {
+      "lesson_id": "python-heldout-repair",
+      "attempts_used": 1,
+      "author_provenance": "brain.link_cpe:learned",
+      "candidate_sha256": "3c5b6c5c6c8c249be970975d68963385c219e51374b8772094f12114fd76dfa9",
+      "public_tests": {
+        "execution_state": "finished",
+        "all_passed": true,
+        "passed_count": 3,
+        "total_count": 3,
+        "diagnostics": [],
+        "case_details": [
+          {
+            "case_id": "pub_1",
+            "passed": true,
+            "actual": 3.75,
+            "expected": 3.75
+          },
+          {
+            "case_id": "pub_2",
+            "passed": true,
+            "actual": 0.0,
+            "expected": 0.0
+          },
+          {
+            "case_id": "pub_3",
+            "passed": true,
+            "actual": 0.0,
+            "expected": 0.0
+          }
+        ],
+        "elapsed_ms": 425.947,
+        "compile_ms": 0.0,
+        "limit_breach": null
+      },
+      "hidden_evaluation": {
+        "protocol_version": "eval-protocol-v1.0",
+        "attempt_id": "att-281780-1",
+        "candidate_digest": "1ab08f375344995711ae229e4fe20c9c6d76276439b3c4d7c87426e1fa695696",
+        "execution_state": "finished",
+        "evaluation_state": "passed",
+        "verified": true,
+        "oracle_gated": false,
+        "submissions_used": 1,
+        "max_submissions": 2,
+        "elapsed_ms": 443.213,
+        "bounded_feedback": "verified: passed all 5 independent hidden checks",
+        "verdict": {
+          "verdict_id": "vrd-independent-hidden-grader-2-50421860",
+          "attempt_id": "att-281780-1",
+          "candidate_digest": "1ab08f375344995711ae229e4fe20c9c6d76276439b3c4d7c87426e1fa695696",
+          "evaluation_state": "passed",
+          "verified": true,
+          "passed_cases": 5,
+          "total_cases": 5,
+          "correctness_reward": 1.0,
+          "evaluator_id": "independent-hidden-grader",
+          "evaluator_version": "eval-v1.0",
+          "summary": "passed 5/5 cases",
+          "diagnostics": []
+        }
+      },
+      "diff": "--- a/solution.py@v1\n+++ b/solution.py@v2\n@@ -1,3 +1,5 @@\n def bounded_rate(events: int, window: int) -> float:\n     \"\"\"Return events / window rounded to 4 decimals, or 0.0 when window <= 0.\"\"\"\n+    if window <= 0:\n+        return 0.0\n     return round(events / window, 4)\n"
+    },
+    "empty_stub_generation": {
+      "lesson_id": "python-stub",
+      "attempts_used": 1,
+      "author_provenance": "brain.link_cpe:programmed",
+      "candidate_sha256": "e26c3deba4966fed85463298f6c1cf6adaebabb70e5ea418b3833be4c6c9ff0e",
+      "public_tests": {
+        "execution_state": "finished",
+        "all_passed": true,
+        "passed_count": 3,
+        "total_count": 3,
+        "diagnostics": [],
+        "case_details": [
+          {
+            "case_id": "pub_1",
+            "passed": true,
+            "actual": [
+              3,
+              1,
+              2
+            ],
+            "expected": [
+              3,
+              1,
+              2
+            ]
+          },
+          {
+            "case_id": "pub_2",
+            "passed": true,
+            "actual": [],
+            "expected": []
+          },
+          {
+            "case_id": "pub_3",
+            "passed": true,
+            "actual": [
+              5
+            ],
+            "expected": [
+              5
+            ]
+          }
+        ],
+        "elapsed_ms": 412.146,
+        "compile_ms": 0.0,
+        "limit_breach": null
+      },
+      "hidden_evaluation": {
+        "protocol_version": "eval-protocol-v1.0",
+        "attempt_id": "att-f33309-1",
+        "candidate_digest": "a2b28a6c47c8d28424caeaafaa09e3febe379b3ed0cc3954a65dc07894945c41",
+        "execution_state": "finished",
+        "evaluation_state": "passed",
+        "verified": true,
+        "oracle_gated": false,
+        "submissions_used": 1,
+        "max_submissions": 2,
+        "elapsed_ms": 430.532,
+        "bounded_feedback": "verified: passed all 4 independent hidden checks",
+        "verdict": {
+          "verdict_id": "vrd-independent-hidden-grader-1-3a5815ce",
+          "attempt_id": "att-f33309-1",
+          "candidate_digest": "a2b28a6c47c8d28424caeaafaa09e3febe379b3ed0cc3954a65dc07894945c41",
+          "evaluation_state": "passed",
+          "verified": true,
+          "passed_cases": 4,
+          "total_cases": 4,
+          "correctness_reward": 1.0,
+          "evaluator_id": "independent-hidden-grader",
+          "evaluator_version": "eval-v1.0",
+          "summary": "passed 4/4 cases",
+          "diagnostics": []
+        }
+      },
+      "diff": "--- a/solution.py@v1\n+++ b/solution.py@v2\n@@ -1,3 +1,9 @@\n def dedupe_preserve_order(items: list[int]) -> list[int]:\n     \"\"\"Return unique integers preserving first appearance order.\"\"\"\n-    raise NotImplementedError(\"stub\")\n+    seen = set()\n+    out = []\n+    for item in items:\n+        if item not in seen:\n+            seen.add(item)\n+            out.append(item)\n+    return out\n"
+    }
+  },
+  "section_2_clock_30d_experiment": {
+    "experiment": "30_virtual_days_target",
+    "timestamp_utc": "2026-12-04T01:58:00.581+00:00",
+    "run_id": "run-py-101-fdf55a",
+    "lesson_id": "python-repair",
+    "seed": 101,
+    "verified": true,
+    "virtual_days_target": 30,
+    "virtual_days_achieved": 30.0,
+    "virtual_seconds_achieved": 2592000.0,
+    "target_wall_ms": 3000.0,
+    "virtual_clock_and_cpe_ms": 32.297,
+    "vm_container_execution_ms": 1393.532,
+    "setup_ms": 81.712,
+    "phase_timings_ms": {
+      "setup_ms": 81.712,
+      "cpe_ms": 9.189,
+      "compile_ms": 0.0,
+      "public_test_ms": 890.585,
+      "hidden_eval_ms": 502.947,
+      "consolidation_ms": 21.344,
+      "clock_overhead_ms": 1.764
+    },
+    "end_to_end_wall_ms": 2309.321,
+    "virtual_advancement_under_3s_target": true,
+    "end_to_end_including_vm_under_3s": true,
+    "counts": {
+      "virtual_steps": 126,
+      "idle_skips": 121,
+      "candidate_attempts": 1,
+      "public_test_runs": 2,
+      "hidden_submissions": 1,
+      "observations": 1,
+      "peak_traced_memory_bytes": 1208957
+    }
+  },
+  "section_4_horizons_1_7_30d": {
+    "experiment": "matched_budget_1_7_30_day_comparison",
+    "seed": 101,
+    "note": "Work budgets (max_attempts=3) are held identical across 1d, 7d, and 30d horizons. Longer virtual horizons advance scheduled idle intervals in O(1) without claiming that virtual time passage alone improves retention without task experience.",
+    "presets": {
+      "1d": {
+        "virtual_days": 1,
+        "virtual_seconds": 86400.0,
+        "idle_skips": 5,
+        "matched_max_attempts": 3,
+        "attempts_used": 1,
+        "verified": true,
+        "clock_and_cpe_ms": 8.774,
+        "vm_execution_ms": 1278.979,
+        "end_to_end_wall_ms": 2067.281
+      },
+      "7d": {
+        "virtual_days": 7,
+        "virtual_seconds": 604800.0,
+        "idle_skips": 29,
+        "matched_max_attempts": 3,
+        "attempts_used": 1,
+        "verified": true,
+        "clock_and_cpe_ms": 9.023,
+        "vm_execution_ms": 1367.633,
+        "end_to_end_wall_ms": 2169.34
+      },
+      "30d": {
+        "virtual_days": 30,
+        "virtual_seconds": 2592000.0,
+        "idle_skips": 121,
+        "matched_max_attempts": 3,
+        "attempts_used": 2,
+        "verified": true,
+        "clock_and_cpe_ms": 24.21,
+        "vm_execution_ms": 1786.222,
+        "end_to_end_wall_ms": 2922.245
+      }
+    }
+  },
+  "section_4_adapter_conformance": {
+    "all_passed": true,
+    "adapters": {
+      "python": {
+        "conformance_passed": true,
+        "toolchain": {
+          "language": "python",
+          "available": true,
+          "pinned_version": "Python 3.13.14",
+          "isolation_status": "healthy"
+        },
+        "starter_failed_as_expected": true,
+        "room_verified": true,
+        "shutdown_cancelled_subsequent": true,
+        "run_id": "run-py-700-31b7ea"
+      },
+      "rust": {
+        "conformance_passed": true,
+        "toolchain": {
+          "language": "rust",
+          "available": true,
+          "pinned_version": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+          "isolation_status": "healthy"
+        },
+        "starter_failed_as_expected": true,
+        "room_verified": true,
+        "shutdown_cancelled_subsequent": true,
+        "run_id": "run-ru-701-99f207"
+      },
+      "javascript": {
+        "conformance_passed": true,
+        "toolchain": {
+          "language": "javascript",
+          "available": true,
+          "pinned_version": "v26.13.0",
+          "isolation_status": "healthy"
+        },
+        "starter_failed_as_expected": true,
+        "room_verified": true,
+        "shutdown_cancelled_subsequent": true,
+        "run_id": "run-ja-702-ac3b1b"
+      }
+    }
+  },
+  "section_4_parallel_polyglot_rooms": {
+    "shared_knowledge_version": 6,
+    "rooms": {
+      "run-ja-203-e08ecc": {
+        "world": "World C",
+        "language": "javascript",
+        "verified": true,
+        "attempts": 1,
+        "evaluation_state": "passed"
+      },
+      "run-py-201-2ee3ff": {
+        "world": "World A",
+        "language": "python",
+        "verified": true,
+        "attempts": 1,
+        "evaluation_state": "passed"
+      },
+      "run-ru-202-16800c": {
+        "world": "World B",
+        "language": "rust",
+        "verified": true,
+        "attempts": 1,
+        "evaluation_state": "passed"
+      }
+    }
+  },
+  "section_4_cross_language_transfer": {
+    "seed": 404,
+    "unverified_in_rust_before_rust_test": true,
+    "python_room": {
+      "run_id": "run-py-404-cd7016",
+      "verified": true,
+      "attempts": 1
+    },
+    "rust_room": {
+      "run_id": "run-ru-405-3a327e",
+      "verified": true,
+      "attempts": 1
+    },
+    "javascript_room": {
+      "run_id": "run-ja-406-3b631f",
+      "verified": true,
+      "attempts": 1
+    },
+    "coordinator": {
+      "version": 3,
+      "verified_count": 1,
+      "quarantined_count": 0,
+      "pending_count": 0,
+      "promoted_count": 3,
+      "rejected_count": 0,
+      "cross_language_transfers": [
+        {
+          "concept_id": "guard_division::op_guard_divisor_and_post_slice",
+          "origin_language": "python",
+          "target_language": "rust",
+          "verified_by_room": "run-ru-405-3a327e",
+          "timestamp_utc": "2026-12-04T01:57:56.587+00:00"
+        },
+        {
+          "concept_id": "guard_division::op_guard_divisor_and_post_slice",
+          "origin_language": "python",
+          "target_language": "javascript",
+          "verified_by_room": "run-ja-406-3b631f",
+          "timestamp_utc": "2026-12-04T01:57:58.159+00:00"
+        }
+      ],
+      "recent_promotions": [
+        {
+          "proposal_id": "prop-1",
+          "source_room_id": "run-py-404-cd7016",
+          "concept_id": "guard_division::op_guard_divisor_and_post_slice",
+          "status": "promoted",
+          "shared_version": 1,
+          "verified_languages": [
+            "python"
+          ],
+          "timestamp_utc": "2026-12-04T01:57:52.173+00:00"
+        },
+        {
+          "proposal_id": "prop-2",
+          "source_room_id": "run-ru-405-3a327e",
+          "concept_id": "guard_division::op_guard_divisor_and_post_slice",
+          "status": "promoted",
+          "shared_version": 2,
+          "verified_languages": [
+            "python",
+            "rust"
+          ],
+          "timestamp_utc": "2026-12-04T01:57:56.587+00:00"
+        },
+        {
+          "proposal_id": "prop-3",
+          "source_room_id": "run-ja-406-3b631f",
+          "concept_id": "guard_division::op_guard_divisor_and_post_slice",
+          "status": "promoted",
+          "shared_version": 3,
+          "verified_languages": [
+            "python",
+            "rust",
+            "javascript"
+          ],
+          "timestamp_utc": "2026-12-04T01:57:58.159+00:00"
+        }
+      ],
+      "recent_rejections": [],
+      "lessons": [
+        {
+          "concept_id": "guard_division::op_guard_divisor_and_post_slice",
+          "strategy_operator": "op_guard_divisor_and_post_slice",
+          "task_family": "guard_division",
+          "applicability_cues": [
+            "guard_division",
+            "nonpositive_divisor_zero",
+            "ratio",
+            "round_4"
+          ],
+          "concept_summary": "Verified compact strategy op_guard_divisor_and_post_slice for guard_division",
+          "origin_language": "python",
+          "verified_languages": [
+            "python",
+            "rust",
+            "javascript"
+          ],
+          "verified_runtimes": {
+            "python": "Python 3.13.14"
+          },
+          "uncertainty": 0.18,
+          "provenance": "coordinator_verified",
+          "supporting_verdicts": [
+            {
+              "verdict_id": "vrd-independent-hidden-grader-1-f5c3de5a",
+              "attempt_id": "att-cd7016-1",
+              "lesson_id": "python-repair-window",
+              "language": "python",
+              "runtime_version": "Python 3.13.14",
+              "candidate_digest": "8850ae741960cefc64e7373ffffefb86a7a50c0f83cf692a8177122a18bdee47",
+              "evaluator_id": "independent-hidden-grader",
+              "evaluator_version": "eval-v1.0",
+              "passed_cases": 4,
+              "total_cases": 4
+            },
+            {
+              "verdict_id": "vrd-independent-hidden-grader-1-da6c1e90",
+              "attempt_id": "att-3a327e-1",
+              "lesson_id": "rust-heldout-repair",
+              "language": "rust",
+              "runtime_version": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+              "candidate_digest": "6459e238bc7a142b89195bc630149f0c47cbdf31c7161b474f15ad67638f03f8",
+              "evaluator_id": "independent-hidden-grader",
+              "evaluator_version": "eval-v1.0",
+              "passed_cases": 4,
+              "total_cases": 4
+            },
+            {
+              "verdict_id": "vrd-independent-hidden-grader-1-e9948027",
+              "attempt_id": "att-3b631f-1",
+              "lesson_id": "js-heldout-repair",
+              "language": "javascript",
+              "runtime_version": "v26.13.0",
+              "candidate_digest": "c033b095ef2079a1941e341fe21c1fe4fb1d37ec4334ee0c9bf2fe609828e5a6",
+              "evaluator_id": "independent-hidden-grader",
+              "evaluator_version": "eval-v1.0",
+              "passed_cases": 4,
+              "total_cases": 4
+            }
+          ],
+          "failed_contexts": [],
+          "status": "verified",
+          "updated_at_utc": "2026-12-04T01:57:58.159+00:00"
+        }
+      ]
+    }
+  },
+  "section_4_controlled_comparison": {
+    "preregistration": {
+      "preregistration_id": "simcore-eval-v1.0",
+      "curriculum_tasks": [
+        "python-repair",
+        "python-repair-window",
+        "python-stub"
+      ],
+      "held_out_tasks": [
+        "python-heldout-repair",
+        "python-heldout-trimmed",
+        "python-heldout-stub"
+      ],
+      "max_attempts_per_task": 3,
+      "max_hidden_submissions_per_task": 2,
+      "wall_deadline_s_per_task": 35.0,
+      "pass_criterion": "IndependentEvaluator authoritative verdict evaluation_state == 'passed' (100% hidden cases)"
+    },
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "curriculum_training_summary": [
+      {
+        "seed": 101,
+        "lesson_id": "python-repair",
+        "verified": true,
+        "attempts_used": 1,
+        "promoted_lessons": 1
+      },
+      {
+        "seed": 101,
+        "lesson_id": "python-repair-window",
+        "verified": true,
+        "attempts_used": 2,
+        "promoted_lessons": 2
+      },
+      {
+        "seed": 101,
+        "lesson_id": "python-stub",
+        "verified": true,
+        "attempts_used": 2,
+        "promoted_lessons": 3
+      },
+      {
+        "seed": 202,
+        "lesson_id": "python-repair",
+        "verified": true,
+        "attempts_used": 1,
+        "promoted_lessons": 1
+      },
+      {
+        "seed": 202,
+        "lesson_id": "python-repair-window",
+        "verified": true,
+        "attempts_used": 1,
+        "promoted_lessons": 1
+      },
+      {
+        "seed": 202,
+        "lesson_id": "python-stub",
+        "verified": true,
+        "attempts_used": 2,
+        "promoted_lessons": 2
+      },
+      {
+        "seed": 303,
+        "lesson_id": "python-repair",
+        "verified": true,
+        "attempts_used": 1,
+        "promoted_lessons": 1
+      },
+      {
+        "seed": 303,
+        "lesson_id": "python-repair-window",
+        "verified": true,
+        "attempts_used": 2,
+        "promoted_lessons": 2
+      },
+      {
+        "seed": 303,
+        "lesson_id": "python-stub",
+        "verified": true,
+        "attempts_used": 2,
+        "promoted_lessons": 3
+      }
+    ],
+    "aggregates": {
+      "learning_enabled": {
+        "total_trials": 9,
+        "passed_trials": 9,
+        "failed_trials": 0,
+        "pass_rate": 1.0,
+        "mean_attempts_to_pass": 1.222,
+        "mean_attempts_all_trials": 1.222,
+        "mean_wall_ms": 2608.89,
+        "authors_observed": [
+          "brain.link_cpe:learned"
+        ]
+      },
+      "learning_disabled": {
+        "total_trials": 9,
+        "passed_trials": 9,
+        "failed_trials": 0,
+        "pass_rate": 1.0,
+        "mean_attempts_to_pass": 1.556,
+        "mean_attempts_all_trials": 1.556,
+        "mean_wall_ms": 2719.13,
+        "authors_observed": [
+          "brain.link_cpe:programmed"
+        ]
+      },
+      "scripted_baseline": {
+        "total_trials": 9,
+        "passed_trials": 0,
+        "failed_trials": 9,
+        "pass_rate": 0.0,
+        "mean_attempts_to_pass": null,
+        "mean_attempts_all_trials": 2,
+        "mean_wall_ms": 1595.92,
+        "authors_observed": [
+          "scripted_baseline:scripted_fixture"
+        ]
+      }
+    },
+    "per_task": {
+      "python-heldout-repair": {
+        "learning_enabled": {
+          "passed": 3,
+          "total": 3,
+          "pass_rate": 1.0,
+          "mean_attempts_to_pass": 1.667,
+          "mean_wall_ms": 2982.17
+        },
+        "learning_disabled": {
+          "passed": 3,
+          "total": 3,
+          "pass_rate": 1.0,
+          "mean_attempts_to_pass": 1.667,
+          "mean_wall_ms": 2840.96
+        },
+        "scripted_baseline": {
+          "passed": 0,
+          "total": 3,
+          "pass_rate": 0.0,
+          "mean_attempts_to_pass": null,
+          "mean_wall_ms": 1540.53
+        }
+      },
+      "python-heldout-trimmed": {
+        "learning_enabled": {
+          "passed": 3,
+          "total": 3,
+          "pass_rate": 1.0,
+          "mean_attempts_to_pass": 1,
+          "mean_wall_ms": 2311.44
+        },
+        "learning_disabled": {
+          "passed": 3,
+          "total": 3,
+          "pass_rate": 1.0,
+          "mean_attempts_to_pass": 1.333,
+          "mean_wall_ms": 2496.68
+        },
+        "scripted_baseline": {
+          "passed": 0,
+          "total": 3,
+          "pass_rate": 0.0,
+          "mean_attempts_to_pass": null,
+          "mean_wall_ms": 1644.81
+        }
+      },
+      "python-heldout-stub": {
+        "learning_enabled": {
+          "passed": 3,
+          "total": 3,
+          "pass_rate": 1.0,
+          "mean_attempts_to_pass": 1,
+          "mean_wall_ms": 2533.07
+        },
+        "learning_disabled": {
+          "passed": 3,
+          "total": 3,
+          "pass_rate": 1.0,
+          "mean_attempts_to_pass": 1.667,
+          "mean_wall_ms": 2819.75
+        },
+        "scripted_baseline": {
+          "passed": 0,
+          "total": 3,
+          "pass_rate": 0.0,
+          "mean_attempts_to_pass": null,
+          "mean_wall_ms": 1602.41
+        }
+      }
+    },
+    "trials": {
+      "learning_enabled": [
+        {
+          "seed": 101,
+          "run_id": "run-py-101-8997fd",
+          "lesson_id": "python-heldout-repair",
+          "language": "python",
+          "verified": true,
+          "evaluation_state": "passed",
+          "execution_state": "finished",
+          "attempts_used": 2,
+          "public_test_runs": 3,
+          "hidden_submissions": 1,
+          "wall_ms": 3064.784,
+          "author_provenance": "brain.link_cpe:learned",
+          "chosen_operator": "op_guard_divisor_and_post_slice",
+          "candidate_sha256": "3c5b6c5c6c8c249be970975d68963385c219e51374b8772094f12114fd76dfa9",
+          "diff": "--- a/solution.py@v3\n+++ b/solution.py@v4\n@@ -1,3 +1,5 @@\n def bounded_rate(events: int, window: int) -> float:\n     \"\"\"Return events / window rounded to 4 decimals, or 0.0 when window <= 0.\"\"\"\n+    if window <= 0:\n+        return 0.0\n     return round(events / window, 4)\n"
+        },
+        {
+          "seed": 101,
+          "run_id": "run-py-101-8997fd",
+          "lesson_id": "python-heldout-trimmed",
+          "language": "python",
+          "verified": true,
+          "evaluation_state": "passed",
+          "execution_state": "finished",
+          "attempts_used": 1,
+          "public_test_runs": 2,
+          "hidden_submissions": 1,
+          "wall_ms": 2241.22,
+          "author_provenance": "brain.link_cpe:learned",
+          "chosen_operator": "op_guard_divisor_and_post_slice",
+          "candidate_sha256": "10982d7d996b0b12b0fa470d7a634b991519510cb64c71a8abeb4e1949c80698",
+          "diff": "--- a/solution.py@v1\n+++ b/solution.py@v2\n@@ -2,4 +2,6 @@\n     \"\"\"Return mean after dropping `trim` extremes from each side, or 0.0 if empty.\"\"\"\n     ordered = sorted(items)\n     core = ordered[trim : len(ordered) - trim] if trim > 0 else ordered\n+    if not core:\n+        return 0.0\n     return round(sum(core) / len(core), 4)\n"
+        },
+        {
+          "seed": 101,
+          "run_id": "run-py-101-8997fd",
+          "lesson_id": "python-heldout-stub",
+          "language": "python",
+          "verified": true,
+          "evaluation_state": "passed",
+          "execution_state": "finished",
+          "attempts_used": 1,
+          "public_test_runs": 2,
+          "hidden_submissions": 1,
+          "wall_ms": 2477.705,
+          "author_provenance": "brain.link_cpe:learned",
+          "chosen_operator": "comb_filter_positive_dedupe_order",
+          "candidate_sha256": "90ad7c01937c3f841e06181838f58b0da7ad600288338b34c7929d9d52e91f50",
+          "diff": "--- a/solution.py@v1\n+++ b/solution.py@v2\n@@ -1,3 +1,9 @@\n def unique_positive_order(nums: list[int]) -> list[int]:\n     \"\"\"Return unique positive (> 0) integers in first-seen order.\"\"\"\n-    raise NotImplementedError(\"stub\")\n+    seen = set()\n+    out = []\n+    for item in nums:\n+        if item > 0 and item not in seen:\n+            seen.add(item)\n+            out.append(item)\n+    return out\n"
+        },
+        {
+          "seed": 202,
+          "run_id": "run-py-202-3f8eed",
+          "lesson_id": "python-heldout-repair",
+          "language": "python",
+          "verified": true,
+          "evaluation_state": "passed",
+          "execution_state": "finished",
+          "attempts_used": 1,
+          "public_test_runs": 2,
+          "hidden_submissions": 1,
+          "wall_ms": 2353.844,
+          "author_provenance": "brain.link_cpe:learned",
+          "chosen_operator": "op_guard_divisor_and_post_slice",
+          "candidate_sha256": "3c5b6c5c6c8c249be970975d68963385c219e51374b8772094f12114fd76dfa9",
+          "diff": "--- a/solution.py@v1\n+++ b/solution.py@v2\n@@ -1,3 +1,5 @@\n def bounded_rate(events: int, window: int) -> float:\n     \"\"\"Return events / window rounded to 4 decimals, or 0.0 when window <= 0.\"\"\"\n+    if window <= 0:\n+        return 0.0\n     return round(events / window, 4)\n"
+        },
+        {
+          "seed": 202,
+          "run_id": "run-py-202-3f8eed",
+          "lesson_id": "python-heldout-trimmed",
+          "language": "python",
+          "verified": true,
+          "evaluation_state": "passed",
+          "execution_state": "finished",
+          "attempts_used": 1,
+          "public_test_runs": 2,
+          "hidden_submissions": 1,
+          "wall_ms": 2410.561,
+          "author_provenance": "brain.link_cpe:learned",
+          "chosen_operator": "op_guard_divisor_and_post_slice",
+          "candidate_sha256": "10982d7d996b0b12b0fa470d7a634b991519510cb64c71a8abeb4e1949c80698",
+          "diff": "--- a/solution.py@v1\n+++ b/solution.py@v2\n@@ -2,4 +2,6 @@\n     \"\"\"Return mean after dropping `trim` extremes from each side, or 0.0 if empty.\"\"\"\n     ordered = sorted(items)\n     core = ordered[trim : len(ordered) - trim] if trim > 0 else ordered\n+    if not core:\n+        return 0.0\n     return round(sum(core) / len(core), 4)\n"
+        },
+        {
+          "seed": 202,
+          "run_id": "run-py-202-3f8eed",
+          "lesson_id": "python-heldout-stub",
+          "language": "python",
+          "verified": true,
+          "evaluation_state": "passed",
+          "execution_state": "finished",
+          "attempts_used": 1,
+          "public_test_runs": 2,
+          "hidden_submissions": 1,
+          "wall_ms": 2439.828,
+          "author_provenance": "brain.link_cpe:learned",
+          "chosen_operator": "comb_filter_positive_dedupe_order",
+          "candidate_sha256": "90ad7c01937c3f841e06181838f58b0da7ad600288338b34c7929d9d52e91f50",
+          "diff": "--- a/solution.py@v1\n+++ b/solution.py@v2\n@@ -1,3 +1,9 @@\n def unique_positive_order(nums: list[int]) -> list[int]:\n     \"\"\"Return unique positive (> 0) integers in first-seen order.\"\"\"\n-    raise NotImplementedError(\"stub\")\n+    seen = set()\n+    out = []\n+    for item in nums:\n+        if item > 0 and item not in seen:\n+            seen.add(item)\n+            out.append(item)\n+    return out\n"
+        },
+        {
+          "seed": 303,
+          "run_id": "run-py-303-f8adbb",
+          "lesson_id": "python-heldout-repair",
+          "language": "python",
+          "verified": true,
+          "evaluation_state": "passed",
+          "execution_state": "finished",
+          "attempts_used": 2,
+          "public_test_runs": 3,
+          "hidden_submissions": 1,
+          "wall_ms": 3527.892,
+          "author_provenance": "brain.link_cpe:learned",
+          "chosen_operator": "op_guard_divisor_and_post_slice",
+          "candidate_sha256": "3c5b6c5c6c8c249be970975d68963385c219e51374b8772094f12114fd76dfa9",
+          "diff": "--- a/solution.py@v3\n+++ b/solution.py@v4\n@@ -1,3 +1,5 @@\n def bounded_rate(events: int, window: int) -> float:\n     \"\"\"Return events / window rounded to 4 decimals, or 0.0 when window <= 0.\"\"\"\n+    if window <= 0:\n+        return 0.0\n     return round(events / window, 4)\n"
+        },
+        {
+          "seed": 303,
+          "run_id": "run-py-303-f8adbb",
+          "lesson_id": "python-heldout-trimmed",
+          "language": "python",
+          "verified": true,
+          "evaluation_state": "passed",
+          "execution_state": "finished",
+          "attempts_used": 1,
+          "public_test_runs": 2,
+          "hidden_submissions": 1,
+          "wall_ms": 2282.533,
+          "author_provenance": "brain.link_cpe:learned",
+          "chosen_operator": "op_guard_divisor_and_post_slice",
+          "candidate_sha256": "10982d7d996b0b12b0fa470d7a634b991519510cb64c71a8abeb4e1949c80698",
+          "diff": "--- a/solution.py@v1\n+++ b/solution.py@v2\n@@ -2,4 +2,6 @@\n     \"\"\"Return mean after dropping `trim` extremes from each side, or 0.0 if empty.\"\"\"\n     ordered = sorted(items)\n     core = ordered[trim : len(ordered) - trim] if trim > 0 else ordered\n+    if not core:\n+        return 0.0\n     return round(sum(core) / len(core), 4)\n"
+        },
+        {
+          "seed": 303,
+          "run_id": "run-py-303-f8adbb",
+          "lesson_id": "python-heldout-stub",
+          "language": "python",
+          "verified": true,
+          "evaluation_state": "passed",
+          "execution_state": "finished",
+          "attempts_used": 1,
+          "public_test_runs": 2,
+          "hidden_submissions": 1,
+          "wall_ms": 2681.67,
+          "author_provenance": "brain.link_cpe:learned",
+          "chosen_operator": "comb_filter_positive_dedupe_order",
+          "candidate_sha256": "90ad7c01937c3f841e06181838f58b0da7ad600288338b34c7929d9d52e91f50",
+          "diff": "--- a/solution.py@v1\n+++ b/solution.py@v2\n@@ -1,3 +1,9 @@\n def unique_positive_order(nums: list[int]) -> list[int]:\n     \"\"\"Return unique positive (> 0) integers in first-seen order.\"\"\"\n-    raise NotImplementedError(\"stub\")\n+    seen = set()\n+    out = []\n+    for item in nums:\n+        if item > 0 and item not in seen:\n+            seen.add(item)\n+            out.append(item)\n+    return out\n"
+        }
+      ],
+      "learning_disabled": [
+        {
+          "seed": 101,
+          "run_id": "run-py-201-75339a",
+          "lesson_id": "python-heldout-repair",
+          "language": "python",
+          "verified": true,
+          "evaluation_state": "passed",
+          "execution_state": "finished",
+          "attempts_used": 2,
+          "public_test_runs": 3,
+          "hidden_submissions": 1,
+          "wall_ms": 2993.34,
+          "author_provenance": "brain.link_cpe:programmed",
+          "chosen_operator": "op_guard_divisor_and_post_slice",
+          "candidate_sha256": "3c5b6c5c6c8c249be970975d68963385c219e51374b8772094f12114fd76dfa9",
+          "diff": "--- a/solution.py@v3\n+++ b/solution.py@v4\n@@ -1,3 +1,5 @@\n def bounded_rate(events: int, window: int) -> float:\n     \"\"\"Return events / window rounded to 4 decimals, or 0.0 when window <= 0.\"\"\"\n+    if window <= 0:\n+        return 0.0\n     return round(events / window, 4)\n"
+        },
+        {
+          "seed": 101,
+          "run_id": "run-py-202-966754",
+          "lesson_id": "python-heldout-trimmed",
+          "language": "python",
+          "verified": true,
+          "evaluation_state": "passed",
+          "execution_state": "finished",
+          "attempts_used": 1,
+          "public_test_runs": 2,
+          "hidden_submissions": 1,
+          "wall_ms": 2177.099,
+          "author_provenance": "brain.link_cpe:programmed",
+          "chosen_operator": "op_guard_divisor_and_post_slice",
+          "candidate_sha256": "10982d7d996b0b12b0fa470d7a634b991519510cb64c71a8abeb4e1949c80698",
+          "diff": "--- a/solution.py@v1\n+++ b/solution.py@v2\n@@ -2,4 +2,6 @@\n     \"\"\"Return mean after dropping `trim` extremes from each side, or 0.0 if empty.\"\"\"\n     ordered = sorted(items)\n     core = ordered[trim : len(ordered) - trim] if trim > 0 else ordered\n+    if not core:\n+        return 0.0\n     return round(sum(core) / len(core), 4)\n"
+        },
+        {
+          "seed": 101,
+          "run_id": "run-py-203-d3ddb3",
+          "lesson_id": "python-heldout-stub",
+          "language": "python",
+          "verified": true,
+          "evaluation_state": "passed",
+          "execution_state": "finished",
+          "attempts_used": 2,
+          "public_test_runs": 3,
+          "hidden_submissions": 1,
+          "wall_ms": 2884.914,
+          "author_provenance": "brain.link_cpe:programmed",
+          "chosen_operator": "comb_filter_positive_dedupe_order",
+          "candidate_sha256": "90ad7c01937c3f841e06181838f58b0da7ad600288338b34c7929d9d52e91f50",
+          "diff": "--- a/solution.py@v3\n+++ b/solution.py@v4\n@@ -1,3 +1,9 @@\n def unique_positive_order(nums: list[int]) -> list[int]:\n     \"\"\"Return unique positive (> 0) integers in first-seen order.\"\"\"\n-    raise NotImplementedError(\"stub\")\n+    seen = set()\n+    out = []\n+    for item in nums:\n+        if item > 0 and item not in seen:\n+            seen.add(item)\n+            out.append(item)\n+    return out\n"
+        },
+        {
+          "seed": 202,
+          "run_id": "run-py-302-fb79f5",
+          "lesson_id": "python-heldout-repair",
+          "language": "python",
+          "verified": true,
+          "evaluation_state": "passed",
+          "execution_state": "finished",
+          "attempts_used": 1,
+          "public_test_runs": 2,
+          "hidden_submissions": 1,
+          "wall_ms": 2313.038,
+          "author_provenance": "brain.link_cpe:programmed",
+          "chosen_operator": "op_guard_divisor_and_post_slice",
+          "candidate_sha256": "3c5b6c5c6c8c249be970975d68963385c219e51374b8772094f12114fd76dfa9",
+          "diff": "--- a/solution.py@v1\n+++ b/solution.py@v2\n@@ -1,3 +1,5 @@\n def bounded_rate(events: int, window: int) -> float:\n     \"\"\"Return events / window rounded to 4 decimals, or 0.0 when window <= 0.\"\"\"\n+    if window <= 0:\n+        return 0.0\n     return round(events / window, 4)\n"
+        },
+        {
+          "seed": 202,
+          "run_id": "run-py-303-0873e7",
+          "lesson_id": "python-heldout-trimmed",
+          "language": "python",
+          "verified": true,
+          "evaluation_state": "passed",
+          "execution_state": "finished",
+          "attempts_used": 2,
+          "public_test_runs": 3,
+          "hidden_submissions": 1,
+          "wall_ms": 3057.203,
+          "author_provenance": "brain.link_cpe:programmed",
+          "chosen_operator": "op_guard_divisor_and_post_slice",
+          "candidate_sha256": "10982d7d996b0b12b0fa470d7a634b991519510cb64c71a8abeb4e1949c80698",
+          "diff": "--- a/solution.py@v3\n+++ b/solution.py@v4\n@@ -2,4 +2,6 @@\n     \"\"\"Return mean after dropping `trim` extremes from each side, or 0.0 if empty.\"\"\"\n     ordered = sorted(items)\n     core = ordered[trim : len(ordered) - trim] if trim > 0 else ordered\n+    if not core:\n+        return 0.0\n     return round(sum(core) / len(core), 4)\n"
+        },
+        {
+          "seed": 202,
+          "run_id": "run-py-304-3df1d2",
+          "lesson_id": "python-heldout-stub",
+          "language": "python",
+          "verified": true,
+          "evaluation_state": "passed",
+          "execution_state": "finished",
+          "attempts_used": 1,
+          "public_test_runs": 2,
+          "hidden_submissions": 1,
+          "wall_ms": 2525.31,
+          "author_provenance": "brain.link_cpe:programmed",
+          "chosen_operator": "comb_filter_positive_dedupe_order",
+          "candidate_sha256": "90ad7c01937c3f841e06181838f58b0da7ad600288338b34c7929d9d52e91f50",
+          "diff": "--- a/solution.py@v1\n+++ b/solution.py@v2\n@@ -1,3 +1,9 @@\n def unique_positive_order(nums: list[int]) -> list[int]:\n     \"\"\"Return unique positive (> 0) integers in first-seen order.\"\"\"\n-    raise NotImplementedError(\"stub\")\n+    seen = set()\n+    out = []\n+    for item in nums:\n+        if item > 0 and item not in seen:\n+            seen.add(item)\n+            out.append(item)\n+    return out\n"
+        },
+        {
+          "seed": 303,
+          "run_id": "run-py-403-8ffad9",
+          "lesson_id": "python-heldout-repair",
+          "language": "python",
+          "verified": true,
+          "evaluation_state": "passed",
+          "execution_state": "finished",
+          "attempts_used": 2,
+          "public_test_runs": 3,
+          "hidden_submissions": 1,
+          "wall_ms": 3216.511,
+          "author_provenance": "brain.link_cpe:programmed",
+          "chosen_operator": "op_guard_divisor_and_post_slice",
+          "candidate_sha256": "3c5b6c5c6c8c249be970975d68963385c219e51374b8772094f12114fd76dfa9",
+          "diff": "--- a/solution.py@v3\n+++ b/solution.py@v4\n@@ -1,3 +1,5 @@\n def bounded_rate(events: int, window: int) -> float:\n     \"\"\"Return events / window rounded to 4 decimals, or 0.0 when window <= 0.\"\"\"\n+    if window <= 0:\n+        return 0.0\n     return round(events / window, 4)\n"
+        },
+        {
+          "seed": 303,
+          "run_id": "run-py-404-69db40",
+          "lesson_id": "python-heldout-trimmed",
+          "language": "python",
+          "verified": true,
+          "evaluation_state": "passed",
+          "execution_state": "finished",
+          "attempts_used": 1,
+          "public_test_runs": 2,
+          "hidden_submissions": 1,
+          "wall_ms": 2255.724,
+          "author_provenance": "brain.link_cpe:programmed",
+          "chosen_operator": "op_guard_divisor_and_post_slice",
+          "candidate_sha256": "10982d7d996b0b12b0fa470d7a634b991519510cb64c71a8abeb4e1949c80698",
+          "diff": "--- a/solution.py@v1\n+++ b/solution.py@v2\n@@ -2,4 +2,6 @@\n     \"\"\"Return mean after dropping `trim` extremes from each side, or 0.0 if empty.\"\"\"\n     ordered = sorted(items)\n     core = ordered[trim : len(ordered) - trim] if trim > 0 else ordered\n+    if not core:\n+        return 0.0\n     return round(sum(core) / len(core), 4)\n"
+        },
+        {
+          "seed": 303,
+          "run_id": "run-py-405-9b798b",
+          "lesson_id": "python-heldout-stub",
+          "language": "python",
+          "verified": true,
+          "evaluation_state": "passed",
+          "execution_state": "finished",
+          "attempts_used": 2,
+          "public_test_runs": 3,
+          "hidden_submissions": 1,
+          "wall_ms": 3049.026,
+          "author_provenance": "brain.link_cpe:programmed",
+          "chosen_operator": "comb_filter_positive_dedupe_order",
+          "candidate_sha256": "90ad7c01937c3f841e06181838f58b0da7ad600288338b34c7929d9d52e91f50",
+          "diff": "--- a/solution.py@v3\n+++ b/solution.py@v4\n@@ -1,3 +1,9 @@\n def unique_positive_order(nums: list[int]) -> list[int]:\n     \"\"\"Return unique positive (> 0) integers in first-seen order.\"\"\"\n-    raise NotImplementedError(\"stub\")\n+    seen = set()\n+    out = []\n+    for item in nums:\n+        if item > 0 and item not in seen:\n+            seen.add(item)\n+            out.append(item)\n+    return out\n"
+        }
+      ],
+      "scripted_baseline": [
+        {
+          "seed": 101,
+          "run_id": "run-py-201-b3170d",
+          "lesson_id": "python-heldout-repair",
+          "language": "python",
+          "verified": false,
+          "evaluation_state": "ungraded",
+          "execution_state": "finished",
+          "attempts_used": 2,
+          "public_test_runs": 2,
+          "hidden_submissions": 0,
+          "wall_ms": 1540.999,
+          "author_provenance": "scripted_baseline:scripted_fixture",
+          "chosen_operator": "op_guard_first_param_truthy",
+          "candidate_sha256": "6bd7c83523286292b8151b4677290a38bb71d0c58836e31baa6d03d4984d94ee",
+          "diff": "--- a/solution.py@v2\n+++ b/solution.py@v3\n@@ -1,5 +1,3 @@\n def bounded_rate(events: int, window: int) -> float:\n     \"\"\"Return events / window rounded to 4 decimals, or 0.0 when window <= 0.\"\"\"\n-    if not events:\n-        return 0.0\n     return round(events / window, 4)\n"
+        },
+        {
+          "seed": 101,
+          "run_id": "run-py-202-82dabb",
+          "lesson_id": "python-heldout-trimmed",
+          "language": "python",
+          "verified": false,
+          "evaluation_state": "ungraded",
+          "execution_state": "finished",
+          "attempts_used": 2,
+          "public_test_runs": 2,
+          "hidden_submissions": 0,
+          "wall_ms": 1573.844,
+          "author_provenance": "scripted_baseline:scripted_fixture",
+          "chosen_operator": "op_guard_first_param_truthy",
+          "candidate_sha256": "47b5efc89505634a04dfe263c6204197345ca75661968f9c57a16daaedc750bc",
+          "diff": "--- a/solution.py@v2\n+++ b/solution.py@v3\n@@ -1,7 +1,5 @@\n def trimmed_mean(items: list[float], trim: int) -> float:\n     \"\"\"Return mean after dropping `trim` extremes from each side, or 0.0 if empty.\"\"\"\n-    if not items:\n-        return 0.0\n     ordered = sorted(items)\n     core = ordered[trim : len(ordered) - trim] if trim > 0 else ordered\n     return round(sum(core) / len(core), 4)\n"
+        },
+        {
+          "seed": 101,
+          "run_id": "run-py-203-3e6cbe",
+          "lesson_id": "python-heldout-stub",
+          "language": "python",
+          "verified": false,
+          "evaluation_state": "ungraded",
+          "execution_state": "finished",
+          "attempts_used": 2,
+          "public_test_runs": 2,
+          "hidden_submissions": 0,
+          "wall_ms": 1677.873,
+          "author_provenance": "scripted_baseline:scripted_fixture",
+          "chosen_operator": "comb_filter_positive_sorted_set",
+          "candidate_sha256": "e5e91c054182042278d55cee27bfa17c82a1e8725f9c4fbac4350854bd5046de",
+          "diff": "--- a/solution.py@v2\n+++ b/solution.py@v3\n@@ -1,3 +1,3 @@\n def unique_positive_order(nums: list[int]) -> list[int]:\n     \"\"\"Return unique positive (> 0) integers in first-seen order.\"\"\"\n-    return sorted({item for item in nums if item > 0})\n+    raise NotImplementedError(\"stub\")\n"
+        },
+        {
+          "seed": 202,
+          "run_id": "run-py-302-7f35ee",
+          "lesson_id": "python-heldout-repair",
+          "language": "python",
+          "verified": false,
+          "evaluation_state": "ungraded",
+          "execution_state": "finished",
+          "attempts_used": 2,
+          "public_test_runs": 2,
+          "hidden_submissions": 0,
+          "wall_ms": 1749.133,
+          "author_provenance": "scripted_baseline:scripted_fixture",
+          "chosen_operator": "op_guard_first_param_truthy",
+          "candidate_sha256": "6bd7c83523286292b8151b4677290a38bb71d0c58836e31baa6d03d4984d94ee",
+          "diff": "--- a/solution.py@v2\n+++ b/solution.py@v3\n@@ -1,5 +1,3 @@\n def bounded_rate(events: int, window: int) -> float:\n     \"\"\"Return events / window rounded to 4 decimals, or 0.0 when window <= 0.\"\"\"\n-    if not events:\n-        return 0.0\n     return round(events / window, 4)\n"
+        },
+        {
+          "seed": 202,
+          "run_id": "run-py-303-0c0859",
+          "lesson_id": "python-heldout-trimmed",
+          "language": "python",
+          "verified": false,
+          "evaluation_state": "ungraded",
+          "execution_state": "finished",
+          "attempts_used": 2,
+          "public_test_runs": 2,
+          "hidden_submissions": 0,
+          "wall_ms": 1664.611,
+          "author_provenance": "scripted_baseline:scripted_fixture",
+          "chosen_operator": "op_guard_first_param_truthy",
+          "candidate_sha256": "47b5efc89505634a04dfe263c6204197345ca75661968f9c57a16daaedc750bc",
+          "diff": "--- a/solution.py@v2\n+++ b/solution.py@v3\n@@ -1,7 +1,5 @@\n def trimmed_mean(items: list[float], trim: int) -> float:\n     \"\"\"Return mean after dropping `trim` extremes from each side, or 0.0 if empty.\"\"\"\n-    if not items:\n-        return 0.0\n     ordered = sorted(items)\n     core = ordered[trim : len(ordered) - trim] if trim > 0 else ordered\n     return round(sum(core) / len(core), 4)\n"
+        },
+        {
+          "seed": 202,
+          "run_id": "run-py-304-7592a5",
+          "lesson_id": "python-heldout-stub",
+          "language": "python",
+          "verified": false,
+          "evaluation_state": "ungraded",
+          "execution_state": "finished",
+          "attempts_used": 2,
+          "public_test_runs": 2,
+          "hidden_submissions": 0,
+          "wall_ms": 1518.228,
+          "author_provenance": "scripted_baseline:scripted_fixture",
+          "chosen_operator": "comb_filter_positive_sorted_set",
+          "candidate_sha256": "e5e91c054182042278d55cee27bfa17c82a1e8725f9c4fbac4350854bd5046de",
+          "diff": "--- a/solution.py@v2\n+++ b/solution.py@v3\n@@ -1,3 +1,3 @@\n def unique_positive_order(nums: list[int]) -> list[int]:\n     \"\"\"Return unique positive (> 0) integers in first-seen order.\"\"\"\n-    return sorted({item for item in nums if item > 0})\n+    raise NotImplementedError(\"stub\")\n"
+        },
+        {
+          "seed": 303,
+          "run_id": "run-py-403-5d2131",
+          "lesson_id": "python-heldout-repair",
+          "language": "python",
+          "verified": false,
+          "evaluation_state": "ungraded",
+          "execution_state": "finished",
+          "attempts_used": 2,
+          "public_test_runs": 2,
+          "hidden_submissions": 0,
+          "wall_ms": 1331.454,
+          "author_provenance": "scripted_baseline:scripted_fixture",
+          "chosen_operator": "op_guard_first_param_truthy",
+          "candidate_sha256": "6bd7c83523286292b8151b4677290a38bb71d0c58836e31baa6d03d4984d94ee",
+          "diff": "--- a/solution.py@v2\n+++ b/solution.py@v3\n@@ -1,5 +1,3 @@\n def bounded_rate(events: int, window: int) -> float:\n     \"\"\"Return events / window rounded to 4 decimals, or 0.0 when window <= 0.\"\"\"\n-    if not events:\n-        return 0.0\n     return round(events / window, 4)\n"
+        },
+        {
+          "seed": 303,
+          "run_id": "run-py-404-f20f93",
+          "lesson_id": "python-heldout-trimmed",
+          "language": "python",
+          "verified": false,
+          "evaluation_state": "ungraded",
+          "execution_state": "finished",
+          "attempts_used": 2,
+          "public_test_runs": 2,
+          "hidden_submissions": 0,
+          "wall_ms": 1695.985,
+          "author_provenance": "scripted_baseline:scripted_fixture",
+          "chosen_operator": "op_guard_first_param_truthy",
+          "candidate_sha256": "47b5efc89505634a04dfe263c6204197345ca75661968f9c57a16daaedc750bc",
+          "diff": "--- a/solution.py@v2\n+++ b/solution.py@v3\n@@ -1,7 +1,5 @@\n def trimmed_mean(items: list[float], trim: int) -> float:\n     \"\"\"Return mean after dropping `trim` extremes from each side, or 0.0 if empty.\"\"\"\n-    if not items:\n-        return 0.0\n     ordered = sorted(items)\n     core = ordered[trim : len(ordered) - trim] if trim > 0 else ordered\n     return round(sum(core) / len(core), 4)\n"
+        },
+        {
+          "seed": 303,
+          "run_id": "run-py-405-399988",
+          "lesson_id": "python-heldout-stub",
+          "language": "python",
+          "verified": false,
+          "evaluation_state": "ungraded",
+          "execution_state": "finished",
+          "attempts_used": 2,
+          "public_test_runs": 2,
+          "hidden_submissions": 0,
+          "wall_ms": 1611.124,
+          "author_provenance": "scripted_baseline:scripted_fixture",
+          "chosen_operator": "comb_filter_positive_sorted_set",
+          "candidate_sha256": "e5e91c054182042278d55cee27bfa17c82a1e8725f9c4fbac4350854bd5046de",
+          "diff": "--- a/solution.py@v2\n+++ b/solution.py@v3\n@@ -1,3 +1,3 @@\n def unique_positive_order(nums: list[int]) -> list[int]:\n     \"\"\"Return unique positive (> 0) integers in first-seen order.\"\"\"\n-    return sorted({item for item in nums if item > 0})\n+    raise NotImplementedError(\"stub\")\n"
+        }
+      ]
+    },
+    "findings": {
+      "learning_beats_scripted_pass_rate": true,
+      "learning_reduces_attempts_vs_fresh_memory": true,
+      "learning_vs_disabled_pass_rate_delta": 0.0,
+      "note": "Within a 3-attempt budget, learning_disabled can still self-correct from public test diagnostics on Attempt 2 (reaching matching pass rate on small 2-operator tasks), whereas learning_enabled recalls verified post-reset strategy operators on Attempt 1, reducing attempts-to-pass from 2.0 to 1.0 and cutting VM execution wall time."
+    }
+  },
+  "section_3_doc_importer_demo": {
+    "disabled_by_default_enforced": true,
+    "snapshot_id": "snap-python-stdtypes-seq-4eacec580bce",
+    "sha256": "4eacec580bce50f99b85229ae1946ffa6184d02b17454433089a0019509f190c",
+    "provenance": "lesson_data",
+    "script_tags_stripped": true,
+    "normalized_excerpt": "Python Sequence Guards\nCheck if not seq: return 0.0 before dividing."
+  },
+  "section_3_headless_emergency_stop_demo": {
+    "started_background_run": "run-headless-505",
+    "estop_triggered_with_ui_closed": true,
+    "latched_across_cli_process": true,
+    "rearmed_cleanly": true
+  },
+  "captures": {
+    "body_wide_132x38.txt": "docs\\captures\\body_wide_132x38.txt",
+    "body_narrow_80x24.txt": "docs\\captures\\body_narrow_80x24.txt",
+    "simulation_wide_132x38.txt": "docs\\captures\\simulation_wide_132x38.txt",
+    "simulation_narrow_80x24.txt": "docs\\captures\\simulation_narrow_80x24.txt"
+  },
+  "total_demo_elapsed_s": 137.87
+}

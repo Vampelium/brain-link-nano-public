@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "brain-link-nano"
+version = "0.1.0"
+description = "Active-research CPU cognitive & embodied code-learning sandbox with zero-daemon NT kernel containment (VampShell + Guardian)"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Vampelium" }]
+requires-python = ">=3.12"
+keywords = [
+    "cognitive-architecture",
+    "embodied-cognition",
+    "neural-fabric",
+    "sandbox",
+    "appcontainer",
+    "code-simulation",
+    "research",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=2,<3",
+    "PyYAML>=6,<7",
+]
+
+[project.urls]
+Homepage = "https://brainlink.vamps.dev"
+Documentation = "https://brainlink.vamps.dev/doc"
+Research = "https://brainlink.vamps.dev/research"
+Repository = "https://github.com/Vampelium/brain-link-nano"
+
+[project.scripts]
+brain = "backend.main:cli"
+brainlink = "backend.main:cli"
+vampshell = "backend.vampshell.cli:main"
+brain-mind = "backend.mind_cli:main"
+brain-body = "backend.body_cli:main"
+brain-bodymind = "backend.bodymind_cli:main"
+
+[tool.setuptools.packages.find]
+include = ["backend*", "scripts*"]

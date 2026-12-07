@@ -1,0 +1,22 @@
+BRAIN.LINK NANO | TERMINAL + BODY
+Tick 2 RUNNING (5/s) | WORLD water (clear) | GRID: m map
+ANATOMICAL BODY | ANATOMY OVERLAY
+             _____              | VITALS 78.2 bpm | O2 98%
+            /     \             | Resp 16.6/min | 36.8 C
+           | BRAIN |            | BP 116/73
+            \_____/             | AUTONOMIC S 17% P 70%
+               SC               | STRESS 2% cortisol 0%
+        .------|------.         | PAIN 32% uterus
+       /| LUNG    LUNG|\        | INJURIES none
+      / |BREAST  HEART| \       | Energy 84% water 85%
+     /  | STOM   LIVER|  \      | Fatigue 21% hunger 35%
+    LA  \ GUT     KID /   RA    | CYCLE 1.0 menstrual
+    |    |  BLADDER  |    |     | EST 18% PROG 9% LH 12%
+    |    / OV  UT  OV\    |     | FLUID white 19%
+    LH  /_ CX_ VG_ GT_\   RH    | INTEROCEPTION 11 delivered
+          |  |   |  |           | ENDOCRINE active IMMUNE 10%
+           LL|    RL|           | DECISION move_right
+          |  |   |  |           | PLEASURE dopamine 20% oxytocin 20% endorphins
+         _|  |_|  |_            | REGION heart 100% intact
+BODY KEY SC spine OV ovaries UT uterus CX cervix VG vagina GT genital
+q quit  p pause  b body  Arrows nav  o overlay  Enter/Esc

@@ -1,0 +1,775 @@
+{
+  "experiment": "brain.link Nano \u2014 Cognitive Integration Experiment 001",
+  "platform": {
+    "python": "3.13.14",
+    "os": "Windows",
+    "cpu_only": true,
+    "external_llm_used": false
+  },
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "trials_per_capability": 10,
+  "comparison_summary": {
+    "full_cpe": {
+      "mean_accuracy": 1.0,
+      "per_capability": {
+        "communication": 1.0,
+        "memory": 1.0,
+        "reasoning": 1.0,
+        "mathematics": 1.0,
+        "planning": 1.0,
+        "learning": 1.0,
+        "adaptation": 1.0,
+        "creativity": 1.0,
+        "reflection": 1.0,
+        "generalization": 1.0,
+        "persistence": 1.0,
+        "integration": 1.0
+      },
+      "resources": {
+        "mean_elapsed_ms": 5719.62,
+        "max_peak_traced_bytes": 6921517,
+        "mean_cycles_per_task": 1.008,
+        "mean_csp_sparsity": 0.3571
+      }
+    },
+    "learning_disabled": {
+      "mean_accuracy": 0.6833,
+      "per_capability": {
+        "communication": 1.0,
+        "memory": 0.0,
+        "reasoning": 1.0,
+        "mathematics": 1.0,
+        "planning": 1.0,
+        "learning": 0.3333,
+        "adaptation": 0.5,
+        "creativity": 1.0,
+        "reflection": 0.8667,
+        "generalization": 0.0,
+        "persistence": 0.5,
+        "integration": 1.0
+      },
+      "resources": {
+        "mean_elapsed_ms": 3589.44,
+        "max_peak_traced_bytes": 4387788,
+        "mean_cycles_per_task": 1.438,
+        "mean_csp_sparsity": 0.3571
+      }
+    },
+    "memory_disabled": {
+      "mean_accuracy": 0.9167,
+      "per_capability": {
+        "communication": 1.0,
+        "memory": 0.0,
+        "reasoning": 1.0,
+        "mathematics": 1.0,
+        "planning": 1.0,
+        "learning": 1.0,
+        "adaptation": 1.0,
+        "creativity": 1.0,
+        "reflection": 1.0,
+        "generalization": 1.0,
+        "persistence": 1.0,
+        "integration": 1.0
+      },
+      "resources": {
+        "mean_elapsed_ms": 2446.65,
+        "max_peak_traced_bytes": 4222878,
+        "mean_cycles_per_task": 1.008,
+        "mean_csp_sparsity": 0.5
+      }
+    },
+    "single_cycle_budget": {
+      "mean_accuracy": 0.9889,
+      "per_capability": {
+        "communication": 1.0,
+        "memory": 1.0,
+        "reasoning": 1.0,
+        "mathematics": 1.0,
+        "planning": 1.0,
+        "learning": 1.0,
+        "adaptation": 1.0,
+        "creativity": 1.0,
+        "reflection": 0.8667,
+        "generalization": 1.0,
+        "persistence": 1.0,
+        "integration": 1.0
+      },
+      "resources": {
+        "mean_elapsed_ms": 5655.66,
+        "max_peak_traced_bytes": 5134838,
+        "mean_cycles_per_task": 1.0,
+        "mean_csp_sparsity": 0.3571
+      }
+    },
+    "rule_based_baseline": {
+      "mean_accuracy": 0.1,
+      "per_capability": {
+        "communication": 0.0,
+        "memory": 0.0,
+        "reasoning": 0.5,
+        "mathematics": 0.4,
+        "planning": 0.0,
+        "learning": 0.3,
+        "adaptation": 0.0,
+        "creativity": 0.0,
+        "reflection": 0.0,
+        "generalization": 0.0,
+        "persistence": 0.0,
+        "integration": 0.0
+      },
+      "resources": {}
+    }
+  },
+  "subsystem_ablations": {
+    "without_reflect": {
+      "mean_accuracy": 0.925,
+      "per_capability": {
+        "communication": 1.0,
+        "memory": 1.0,
+        "reasoning": 1.0,
+        "mathematics": 1.0,
+        "planning": 1.0,
+        "learning": 1.0,
+        "adaptation": 1.0,
+        "creativity": 1.0,
+        "reflection": 0.6,
+        "generalization": 1.0,
+        "persistence": 1.0,
+        "integration": 0.5
+      }
+    },
+    "without_imagine": {
+      "mean_accuracy": 0.9167,
+      "per_capability": {
+        "communication": 1.0,
+        "memory": 1.0,
+        "reasoning": 1.0,
+        "mathematics": 1.0,
+        "planning": 1.0,
+        "learning": 1.0,
+        "adaptation": 1.0,
+        "creativity": 0.0,
+        "reflection": 1.0,
+        "generalization": 1.0,
+        "persistence": 1.0,
+        "integration": 1.0
+      }
+    },
+    "without_skill": {
+      "mean_accuracy": 0.9167,
+      "per_capability": {
+        "communication": 1.0,
+        "memory": 1.0,
+        "reasoning": 1.0,
+        "mathematics": 1.0,
+        "planning": 1.0,
+        "learning": 1.0,
+        "adaptation": 1.0,
+        "creativity": 1.0,
+        "reflection": 1.0,
+        "generalization": 0.0,
+        "persistence": 1.0,
+        "integration": 1.0
+      }
+    },
+    "without_social": {
+      "mean_accuracy": 0.9583,
+      "per_capability": {
+        "communication": 1.0,
+        "memory": 1.0,
+        "reasoning": 1.0,
+        "mathematics": 1.0,
+        "planning": 1.0,
+        "learning": 1.0,
+        "adaptation": 1.0,
+        "creativity": 1.0,
+        "reflection": 1.0,
+        "generalization": 1.0,
+        "persistence": 1.0,
+        "integration": 0.5
+      }
+    },
+    "without_reason": {
+      "mean_accuracy": 0.5417,
+      "per_capability": {
+        "communication": 0.0,
+        "memory": 1.0,
+        "reasoning": 0.0,
+        "mathematics": 1.0,
+        "planning": 0.0,
+        "learning": 1.0,
+        "adaptation": 1.0,
+        "creativity": 1.0,
+        "reflection": 1.0,
+        "generalization": 0.0,
+        "persistence": 0.0,
+        "integration": 0.5
+      }
+    },
+    "without_logic": {
+      "mean_accuracy": 0.9167,
+      "per_capability": {
+        "communication": 1.0,
+        "memory": 1.0,
+        "reasoning": 1.0,
+        "mathematics": 0.0,
+        "planning": 1.0,
+        "learning": 1.0,
+        "adaptation": 1.0,
+        "creativity": 1.0,
+        "reflection": 1.0,
+        "generalization": 1.0,
+        "persistence": 1.0,
+        "integration": 1.0
+      }
+    }
+  },
+  "developmental_curriculum": [
+    {
+      "seed": 1101,
+      "highest_stage_mastered": 8,
+      "completed_all_stages": true,
+      "stages": [
+        {
+          "stage": 1,
+          "key": "basic_cognition",
+          "title": "Stage 1 \u2014 Basic cognition",
+          "evaluated_trials": 10,
+          "passed_trials": 10,
+          "accuracy": 1.0,
+          "threshold": 0.8,
+          "mastered": true,
+          "details": {}
+        },
+        {
+          "stage": 2,
+          "key": "associative_learning",
+          "title": "Stage 2 \u2014 Associative learning",
+          "evaluated_trials": 10,
+          "passed_trials": 10,
+          "accuracy": 1.0,
+          "threshold": 0.8,
+          "mastered": true,
+          "details": {}
+        },
+        {
+          "stage": 3,
+          "key": "communication",
+          "title": "Stage 3 \u2014 Communication",
+          "evaluated_trials": 10,
+          "passed_trials": 10,
+          "accuracy": 1.0,
+          "threshold": 0.8,
+          "mastered": true,
+          "details": {
+            "learned_vocab": 5
+          }
+        },
+        {
+          "stage": 4,
+          "key": "reasoning",
+          "title": "Stage 4 \u2014 Reasoning",
+          "evaluated_trials": 10,
+          "passed_trials": 10,
+          "accuracy": 1.0,
+          "threshold": 0.8,
+          "mastered": true,
+          "details": {}
+        },
+        {
+          "stage": 5,
+          "key": "executive_functions",
+          "title": "Stage 5 \u2014 Executive functions",
+          "evaluated_trials": 10,
+          "passed_trials": 10,
+          "accuracy": 1.0,
+          "threshold": 0.8,
+          "mastered": true,
+          "details": {}
+        },
+        {
+          "stage": 6,
+          "key": "skill_acquisition",
+          "title": "Stage 6 \u2014 Skill acquisition",
+          "evaluated_trials": 10,
+          "passed_trials": 10,
+          "accuracy": 1.0,
+          "threshold": 0.8,
+          "mastered": true,
+          "details": {
+            "acquired_skills": 2
+          }
+        },
+        {
+          "stage": 7,
+          "key": "generalization",
+          "title": "Stage 7 \u2014 Generalization",
+          "evaluated_trials": 10,
+          "passed_trials": 10,
+          "accuracy": 1.0,
+          "threshold": 0.8,
+          "mastered": true,
+          "details": {}
+        },
+        {
+          "stage": 8,
+          "key": "integrated_cognition",
+          "title": "Stage 8 \u2014 Integrated cognition",
+          "evaluated_trials": 10,
+          "passed_trials": 10,
+          "accuracy": 1.0,
+          "threshold": 0.8,
+          "mastered": true,
+          "details": {}
+        }
+      ]
+    },
+    {
+      "seed": 1202,
+      "highest_stage_mastered": 8,
+      "completed_all_stages": true,
+      "stages": [
+        {
+          "stage": 1,
+          "key": "basic_cognition",
+          "title": "Stage 1 \u2014 Basic cognition",
+          "evaluated_trials": 10,
+          "passed_trials": 10,
+          "accuracy": 1.0,
+          "threshold": 0.8,
+          "mastered": true,
+          "details": {}
+        },
+        {
+          "stage": 2,
+          "key": "associative_learning",
+          "title": "Stage 2 \u2014 Associative learning",
+          "evaluated_trials": 10,
+          "passed_trials": 10,
+          "accuracy": 1.0,
+          "threshold": 0.8,
+          "mastered": true,
+          "details": {}
+        },
+        {
+          "stage": 3,
+          "key": "communication",
+          "title": "Stage 3 \u2014 Communication",
+          "evaluated_trials": 10,
+          "passed_trials": 10,
+          "accuracy": 1.0,
+          "threshold": 0.8,
+          "mastered": true,
+          "details": {
+            "learned_vocab": 5
+          }
+        },
+        {
+          "stage": 4,
+          "key": "reasoning",
+          "title": "Stage 4 \u2014 Reasoning",
+          "evaluated_trials": 10,
+          "passed_trials": 10,
+          "accuracy": 1.0,
+          "threshold": 0.8,
+          "mastered": true,
+          "details": {}
+        },
+        {
+          "stage": 5,
+          "key": "executive_functions",
+          "title": "Stage 5 \u2014 Executive functions",
+          "evaluated_trials": 10,
+          "passed_trials": 10,
+          "accuracy": 1.0,
+          "threshold": 0.8,
+          "mastered": true,
+          "details": {}
+        },
+        {
+          "stage": 6,
+          "key": "skill_acquisition",
+          "title": "Stage 6 \u2014 Skill acquisition",
+          "evaluated_trials": 10,
+          "passed_trials": 10,
+          "accuracy": 1.0,
+          "threshold": 0.8,
+          "mastered": true,
+          "details": {
+            "acquired_skills": 2
+          }
+        },
+        {
+          "stage": 7,
+          "key": "generalization",
+          "title": "Stage 7 \u2014 Generalization",
+          "evaluated_trials": 10,
+          "passed_trials": 10,
+          "accuracy": 1.0,
+          "threshold": 0.8,
+          "mastered": true,
+          "details": {}
+        },
+        {
+          "stage": 8,
+          "key": "integrated_cognition",
+          "title": "Stage 8 \u2014 Integrated cognition",
+          "evaluated_trials": 10,
+          "passed_trials": 10,
+          "accuracy": 1.0,
+          "threshold": 0.8,
+          "mastered": true,
+          "details": {}
+        }
+      ]
+    },
+    {
+      "seed": 1303,
+      "highest_stage_mastered": 8,
+      "completed_all_stages": true,
+      "stages": [
+        {
+          "stage": 1,
+          "key": "basic_cognition",
+          "title": "Stage 1 \u2014 Basic cognition",
+          "evaluated_trials": 10,
+          "passed_trials": 10,
+          "accuracy": 1.0,
+          "threshold": 0.8,
+          "mastered": true,
+          "details": {}
+        },
+        {
+          "stage": 2,
+          "key": "associative_learning",
+          "title": "Stage 2 \u2014 Associative learning",
+          "evaluated_trials": 10,
+          "passed_trials": 10,
+          "accuracy": 1.0,
+          "threshold": 0.8,
+          "mastered": true,
+          "details": {}
+        },
+        {
+          "stage": 3,
+          "key": "communication",
+          "title": "Stage 3 \u2014 Communication",
+          "evaluated_trials": 10,
+          "passed_trials": 10,
+          "accuracy": 1.0,
+          "threshold": 0.8,
+          "mastered": true,
+          "details": {
+            "learned_vocab": 5
+          }
+        },
+        {
+          "stage": 4,
+          "key": "reasoning",
+          "title": "Stage 4 \u2014 Reasoning",
+          "evaluated_trials": 10,
+          "passed_trials": 10,
+          "accuracy": 1.0,
+          "threshold": 0.8,
+          "mastered": true,
+          "details": {}
+        },
+        {
+          "stage": 5,
+          "key": "executive_functions",
+          "title": "Stage 5 \u2014 Executive functions",
+          "evaluated_trials": 10,
+          "passed_trials": 10,
+          "accuracy": 1.0,
+          "threshold": 0.8,
+          "mastered": true,
+          "details": {}
+        },
+        {
+          "stage": 6,
+          "key": "skill_acquisition",
+          "title": "Stage 6 \u2014 Skill acquisition",
+          "evaluated_trials": 10,
+          "passed_trials": 10,
+          "accuracy": 1.0,
+          "threshold": 0.8,
+          "mastered": true,
+          "details": {
+            "acquired_skills": 2
+          }
+        },
+        {
+          "stage": 7,
+          "key": "generalization",
+          "title": "Stage 7 \u2014 Generalization",
+          "evaluated_trials": 10,
+          "passed_trials": 10,
+          "accuracy": 1.0,
+          "threshold": 0.8,
+          "mastered": true,
+          "details": {}
+        },
+        {
+          "stage": 8,
+          "key": "integrated_cognition",
+          "title": "Stage 8 \u2014 Integrated cognition",
+          "evaluated_trials": 10,
+          "passed_trials": 10,
+          "accuracy": 1.0,
+          "threshold": 0.8,
+          "mastered": true,
+          "details": {}
+        }
+      ]
+    }
+  ],
+  "native_fabric_emergence_probe": {
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "trained_c_minus_d_selectivity": 0.08408,
+    "frozen_c_minus_d_selectivity": 0.08369,
+    "shuffled_c_minus_d_selectivity": 0.08405,
+    "emergent_transitive_selectivity_demonstrated": false,
+    "interpretation": "Pure rate-coded Hebbian co-activity modifies recurrent recruitment relative to frozen weights, but reliable multi-hop transitive inference in CPE comes from explicit BrainReason relational chaining rather than unguided neural emergence."
+  },
+  "per_seed_full_runs": [
+    {
+      "label": "full_cpe",
+      "seed": 101,
+      "mean_accuracy": 1.0,
+      "capabilities": {
+        "communication": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "memory": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "interference_events": 0
+        },
+        "reasoning": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "mathematics": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "planning": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "learning": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "adaptation": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "creativity": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "reflection": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "generalization": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "persistence": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "integration": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        }
+      },
+      "resources": {
+        "elapsed_ms": 5596.41,
+        "peak_traced_bytes": 6921517,
+        "current_traced_bytes": 5859776,
+        "total_tasks": 160,
+        "total_cycles": 161,
+        "mean_cycles_per_task": 1.006,
+        "csp_sparsity_ratio": 0.3571
+      }
+    },
+    {
+      "label": "full_cpe",
+      "seed": 202,
+      "mean_accuracy": 1.0,
+      "capabilities": {
+        "communication": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "memory": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "interference_events": 0
+        },
+        "reasoning": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "mathematics": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "planning": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "learning": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "adaptation": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "creativity": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "reflection": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "generalization": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "persistence": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "integration": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        }
+      },
+      "resources": {
+        "elapsed_ms": 5826.86,
+        "peak_traced_bytes": 5051356,
+        "current_traced_bytes": 3796590,
+        "total_tasks": 160,
+        "total_cycles": 162,
+        "mean_cycles_per_task": 1.012,
+        "csp_sparsity_ratio": 0.3571
+      }
+    },
+    {
+      "label": "full_cpe",
+      "seed": 303,
+      "mean_accuracy": 1.0,
+      "capabilities": {
+        "communication": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "memory": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "interference_events": 0
+        },
+        "reasoning": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "mathematics": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "planning": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "learning": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "adaptation": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "creativity": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "reflection": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "generalization": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "persistence": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "integration": {
+          "passed": 10,
+          "total": 10,
+          "accuracy": 1.0
+        }
+      },
+      "resources": {
+        "elapsed_ms": 5735.6,
+        "peak_traced_bytes": 5058481,
+        "current_traced_bytes": 3800401,
+        "total_tasks": 160,
+        "total_cycles": 161,
+        "mean_cycles_per_task": 1.006,
+        "csp_sparsity_ratio": 0.3571
+      }
+    }
+  ]
+}

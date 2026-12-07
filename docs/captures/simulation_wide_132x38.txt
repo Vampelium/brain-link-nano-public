@@ -1,0 +1,37 @@
+brain.link — Virtual Learning Room  |  Run: run-py-101-281780 (World A)  seed=102  lang=python  state=COMPLETED
+Guardian HB: 2.1s [OK] | Policy: guardian-policy-v2.0-vampshell | Isolation: [OK:HEALTHY] | GW: OFFLINE(0 snap) | SEALED/COMPLETED 
+OPERATOR STRIP | [!] EMERGENCY-STOP: ARMED (READY)  [x] Stop-Room  [p] Pause/Resume  [SPC] Step
++------------ CONTAINMENT BOUNDARY (VAMPSHELL ISOLATED) -------------+  +- SimCore — Virtual Clock -------------------------------+
+: +- Knowledge Library ---------+   +- Internet Gateway -----------+ :  | [1:Virtual] [2:Learning] [3:Code] [4:Problem] [5:Memory |
+: | Manifest: ref-lib-v1.0      |   | Importer: DISABLED (OFFLINE) | :  | Virtual: 7.00d (604800s) / 7d  |  Wall: 2476.7 ms       |
+: | Docs: 2 avail (1 read)      |   | Snapshots: 0 (none)          | :  | Phase  : completed  |  Paused: False  |  Speedup: 24419 |
+: +-----------------------------+   +------------------------------+ :  | Steps  : 34  |  Idle Skips: 29 (599700s)                |
+: +- brain.link Core ----------------------------------------------+ :  | CPE+Clk: 19.0ms  |  Setup: 0.0ms  |  Consol: 16.9ms     |
+: | Goal : Solve python-heldout-repair (bounded_rate)              | :  | Sandbox: compile=0.0ms  pub_test=913.0ms  eval=504.1ms  |
+: | Phase: finished / clk:completed  |  Last Action: room:finish   | :  |                                                         |
+: | Stop : verified_pass                                           | :  |                                                         |
+: +----------------------------------------------------------------+ :  |                                                         |
+: +- Memory Storage ------------+   +- Code Laboratory ------------+ :  |                                                         |
+: | obs=3 cand=1 ver=1 quar=0   |   | solution.py@v2 pub=3/3 edits | :  |                                                         |
+: | Shared v1                   |   | SHA256: 3c5b6c5c6c8c249b     | :  |                                                         |
+: +-----------------------------+   +------------------------------+ :  |                                                         |
++--------------------------------------------------------------------+  +---------------------------------------------------------+
++- Parallel Rooms (World A/Python · World B/Rust · World C/JS+  +- Inspection Timeline -------------------------------------------+
+| Shared Knowledge v6 | promoted=6 pending=0 rejected=0      |  | Filter [ALL] (18/18 events) | scroll=0 | [i] inspect source/dif |
+|  World B rust finished/compl 1.0d/5.4s t=3  Q:0 PASS       |  | #004 [DIFF    ] Attempt 1: brain.link_cpe applied op_guard_firs |
+|  World A py   finished/compl 1.0d/3.8s t=3  Q:0 PASS       |  | #005 [TESTS   ] Attempt 1 (op_guard_first_param_truthy) failed  |
+|  World C js   finished/compl 1.0d/2.6s t=3  Q:0 PASS       |  | #006 [DIFF    ] Attempt 2: brain.link_cpe applied op_guard_divi |
+|  World A py   finished/compl 1.0d/2.4s t=3  Q:0 PASS       |  | #007 [TESTS   ] Attempt 2 (op_guard_divisor_and_post_slice) pas |
+| >World A py   finished/compl 7.0d/2.5s t=3  Q:0 PASS       |  | #008 [EVAL    ] Independent evaluation: PASSED (verified=True,  |
+|                                                            |  | #009 [MEMORY  ] Promoted VerifiedLesson guard_division::op_guar |
+|                                                            |  | #010 [CLOCK   ] Completed room run-py-101-281780: verified_pass |
+|                                                            |  | #011 [MEMORY  ] Room reset -> lesson=python-heldout-repair (ret |
+|                                                            |  | #012 [CPE     ] Read lesson python-heldout-repair, 1 approved d |
+|                                                            |  | #013 [TESTS   ] Initial starter check: 1/3 public passed (pub_2 |
+|                                                            |  | #014 [DIFF    ] Attempt 1: brain.link_cpe applied op_guard_divi |
+|                                                            |  | #015 [TESTS   ] Attempt 1 (op_guard_divisor_and_post_slice) pas |
+|                                                            |  | #016 [EVAL    ] Independent evaluation: PASSED (verified=True,  |
+|                                                            |  | #017 [MEMORY  ] Promoted VerifiedLesson guard_division::op_guar |
+|                                                            |  | #018 [CLOCK   ] Completed room run-py-101-281780: verified_pass |
++------------------------------------------------------------+  +-----------------------------------------------------------------+
+Keys: w/Tab room | 1-6 panel | f filter | Up/Dn scroll | i source | p pause | SPC step | x stop | ! E-STOP | ? help | q close

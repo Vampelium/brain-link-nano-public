@@ -1,0 +1,36 @@
+# VampShell Declarative Agent Sandbox Policy (OpenShell version: 1 compatible)
+version: 1
+name: brainlink-default-offline
+
+filesystem_policy:
+  include_workdir: false
+  read_only:
+    - C:/Windows/System32
+    - C:/Program Files/nodejs
+  read_write:
+    - /scratch
+
+landlock:
+  compatibility: strict
+
+kernel_isolation:
+  driver: auto
+
+process:
+  run_as_user: appcontainer
+  run_as_group: appcontainer
+  no_new_privileges: true
+  wall_seconds: 10.0
+  cpu_cores: 0.75
+  cpu_seconds: 8
+  memory_mb: 512
+  pids_limit: 32
+  scratch_mb: 32
+  max_file_bytes: 8388608
+  max_open_files: 256
+  max_output_bytes: 65536
+
+# Default-deny outbound network (empty = zero egress allowed; WFP kernel drop)
+network_policies: {}
+
+credential_providers: {}

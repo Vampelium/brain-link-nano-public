@@ -1,0 +1,23 @@
+brain.link — Virtual Learning Room  |  Run: run-py-101-281780 (World A)  seed=1
+Guardian HB: 2.3s [OK] | Policy: guardian-policy-v2.0-vampshell | Isolation: [O
+OPERATOR STRIP | [!] EMERGENCY-STOP: ARMED (READY)  [x] Stop-Room  [p] Pause/Re
++----- CONTAINMENT BOUNDARY (VAMPSHELL KERNEL · NO NETWORK · NO HOST FS) -----+
+: Knowledge Library: ref-lib-v1.0 (2 avail (1 read)) | Internet Gateway: DISA :
+: brain.link Core  : goal=Solve python-heldout-repair (bounded_rate) | phase= :
+:                  : last=room:finish | stop=verified_pass                    :
+: Memory Storage   : obs=3 cand=1 ver=1 quar=0 | Code Lab: solution.py@v2 pub :
++-----------------------------------------------------------------------------+
++- SimCore — Virtual Clock ---------------------------------------------------+
+| [1:Virtual] [2:Learning] [3:Code] [4:Problem] [5:Memory] [6:Evaluation]     |
+| Virtual: 7.00d (604800s) / 7d  |  Wall: 2476.7 ms                           |
+| Phase  : completed  |  Paused: False  |  Speedup: 244192x                   |
+| Steps  : 34  |  Idle Skips: 29 (599700s)                                    |
++-----------------------------------------------------------------------------+
+PARALLEL (5 runs) | SharedKnowledge v6 | World B:ru=PASS, World A:py=PASS, Worl
++- Inspection Timeline -------------------------------------------------------+
+| Filter [ALL] (18/18 events) | scroll=0 | [i] inspect source/diff            |
+| #016 [EVAL    ] Independent evaluation: PASSED (verified=True, reward=+1.00 |
+| #017 [MEMORY  ] Promoted VerifiedLesson guard_division::op_guard_divisor_an |
+| #018 [CLOCK   ] Completed room run-py-101-281780: verified_pass at virtual_ |
++-----------------------------------------------------------------------------+
+w/Tab 1-6 f Up/Dn i p SPC x ! E-STOP ? q

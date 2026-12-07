@@ -1,0 +1,65 @@
+fabric:
+  mode: shadow
+  neurons: 1024
+  populations: 16
+  outgoing: 24
+  max_outgoing: 48
+  cycles: 4
+
+body:
+  biological_sex: female
+  age_group: adult
+  neural_cycles: 8
+  slow_interval: 10
+  max_events: 256
+  max_signals: 256
+  max_injuries: 64
+  max_samples: 128
+
+reproductive_system:
+  enabled: true
+  cycle_simulation: true
+
+nervous_system:
+  interoception: true
+  nociception: true
+  noise: 0.015
+
+endocrine:
+  enabled: true
+
+immune_system:
+  enabled: true
+
+injury_simulation:
+  enabled: true
+
+physiology:
+  cycle_length_mean: 28.0
+  cycle_variability: 1.2
+  period_days: 5
+  ticks_per_day: 50
+  cramp_sensitivity: 0.6
+  hormonal_sensitivity: 0.5
+  baseline_libido: 0.5
+  pain_sensitivity: 0.6
+
+memory:
+  working_memory_limit: 7
+  episodic_memory_limit: 10000
+  decay_rate: 0.001
+
+sleep:
+  enabled: true
+  after_ticks: 500
+  replay_count: 30
+
+cpe:
+  enabled: true
+  max_cycles_per_task: 6
+  max_signals_per_task: 256
+  max_simulations_per_task: 16
+  max_wall_time_ms: 2000.0
+  sparse_routing_threshold: 0.14
+  learning_enabled: true
+  memory_enabled: true

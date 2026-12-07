@@ -1,0 +1,16 @@
+# Optional development preset; use load_config('config/brain.cells.yaml').
+# Control mode stays shadow until neural world behavior is independently validated.
+fabric:
+  mode: shadow
+  cell_model: spiking
+  propagation_mode: sparse
+  neurons: 5000
+  populations: 32
+  outgoing: 32
+  max_outgoing: 64
+  max_incoming: 128
+  cycles: 8
+  history_cycles: 64
+  stdp_enabled: true
+  stdp_rate: 0.001
+  refractory_period: 2

@@ -1,0 +1,76 @@
+# VampShell Read-Only Public Documentation Gateway Policy (OpenShell version: 1 compatible)
+# Note: Guest code execution sandboxes STILL run with CapabilityCount=0 (zero network sockets).
+# This policy governs the host-side Guardian documentation reader when --internet-read is enabled.
+version: 1
+name: brainlink-internet-read-docs
+
+filesystem_policy:
+  include_workdir: false
+  read_only:
+    - C:/Windows/System32
+    - C:/Program Files/nodejs
+  read_write:
+    - /scratch
+
+landlock:
+  compatibility: strict
+
+kernel_isolation:
+  driver: auto
+
+process:
+  run_as_user: appcontainer
+  run_as_group: appcontainer
+  no_new_privileges: true
+  wall_seconds: 10.0
+  cpu_cores: 0.75
+  cpu_seconds: 8
+  memory_mb: 512
+  pids_limit: 32
+  scratch_mb: 32
+  max_file_bytes: 8388608
+  max_open_files: 256
+  max_output_bytes: 65536
+
+network_policies:
+  public_dev_docs_readonly:
+    name: Read-only HTTPS developer documentation gateway
+    access: read-only
+    enforcement: enforce
+    binaries:
+      - guardian-doc-gateway
+    endpoints:
+      - host: docs.python.org
+        port: 443
+        protocol: https
+        tls: verify
+      - host: developer.mozilla.org
+        port: 443
+        protocol: https
+        tls: verify
+      - host: doc.rust-lang.org
+        port: 443
+        protocol: https
+        tls: verify
+      - host: httpwg.org
+        port: 443
+        protocol: https
+        tls: verify
+      - host: w3.org
+        port: 443
+        protocol: https
+        tls: verify
+      - host: html.spec.whatwg.org
+        port: 443
+        protocol: https
+        tls: verify
+      - host: datatracker.ietf.org
+        port: 443
+        protocol: https
+        tls: verify
+      - host: owasp.org
+        port: 443
+        protocol: https
+        tls: verify
+
+credential_providers: {}
